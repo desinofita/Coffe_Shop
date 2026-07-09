@@ -104,9 +104,70 @@
                 <h2 class="text-4xl md:text-5xl font-serif font-bold text-coffee-900 mb-4">Pilihan Menu Terbaik</h2>
                 <p class="text-gray-500 max-w-2xl mx-auto">Sajian istimewa dari barista dan koki ahli kami. Silakan pilih kategori yang Anda inginkan untuk menemukan hidangan favorit.</p>
             </div>
+            <!-- Welcome Ordering Screen -->
+            <div id="order-start-screen" class="max-w-xl mx-auto text-center bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-coffee-500/10 mb-12 transition-all duration-500 transform scale-100">
+                <div class="w-20 h-20 bg-coffee-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+                    <i class="ph-fill ph-coffee text-4xl text-coffee-500"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-serif font-bold text-coffee-900 mb-3">Nikmati Kemudahan Self-Order</h3>
+                <p class="text-gray-500 mb-8 text-sm">Pesan menu favorit Anda langsung dari genggaman Anda. Cepat, mudah, dan bebas antre.</p>
+                <button onclick="pilihTipePemesanan()" class="bg-coffee-500 hover:bg-coffee-600 text-white font-semibold py-4 px-10 rounded-full transition shadow-lg transform hover:-translate-y-1 select-none">
+                    Mulai Pesanan <i class="ph ph-play inline-block ml-2 align-middle"></i>
+                </button>
+            </div>
 
-            <!-- Filter Kategori & Pencarian Menu -->
-            <div class="flex flex-col md:flex-row gap-6 justify-between items-center mb-12">
+            <!-- Dine In / Take Away Selection Screen -->
+            <div id="order-type-screen" class="hidden max-w-3xl mx-auto text-center mb-12 transition-all duration-500 opacity-0 transform translate-y-4">
+                <h3 class="text-2xl md:text-3xl font-serif font-bold text-coffee-900 mb-2">Pilih Cara Menyantap</h3>
+                <p class="text-gray-500 mb-8 text-sm">Silakan pilih opsi penyajian pesanan Anda</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <button onclick="setOrderType('makan_sini')" class="group bg-white hover:bg-coffee-500 p-8 rounded-3xl border border-coffee-500/10 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center gap-4 text-coffee-900 hover:text-white transform hover:-translate-y-1 select-none">
+                        <div class="w-16 h-16 bg-coffee-50 text-coffee-500 group-hover:bg-coffee-600 group-hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300">
+                            <i class="ph ph-storefront text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold font-serif mb-1">Makan Di Sini</h4>
+                            <p class="text-xs text-gray-500 group-hover:text-coffee-100">Sajikan hangat di meja terbaik kami</p>
+                        </div>
+                    </button>
+                    <button onclick="setOrderType('bawa_pulang')" class="group bg-white hover:bg-coffee-500 p-8 rounded-3xl border border-coffee-500/10 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center gap-4 text-coffee-900 hover:text-white transform hover:-translate-y-1 select-none">
+                        <div class="w-16 h-16 bg-coffee-50 text-coffee-500 group-hover:bg-coffee-600 group-hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300">
+                            <i class="ph ph-shopping-bag-open text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold font-serif mb-1">Bawa Pulang</h4>
+                            <p class="text-xs text-gray-500 group-hover:text-coffee-100">Dikemas rapi untuk dinikmati di mana saja</p>
+                        </div>
+                    </button>
+                    <button onclick="setOrderType('pesan_online')" class="group bg-white hover:bg-coffee-500 p-8 rounded-3xl border border-coffee-500/10 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center gap-4 text-coffee-900 hover:text-white transform hover:-translate-y-1 select-none sm:col-span-2 xl:col-span-1">
+                        <div class="w-16 h-16 bg-coffee-50 text-coffee-500 group-hover:bg-coffee-600 group-hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300">
+                            <i class="ph ph-globe text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold font-serif mb-1">Pesan Online</h4>
+                            <p class="text-xs text-gray-500 group-hover:text-coffee-100">Pesan lewat online, bayar scan, lalu ambil saat siap</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Order Banner -->
+            <div id="active-order-banner" class="hidden max-w-7xl mx-auto flex justify-between items-center bg-coffee-100/60 border border-coffee-500/10 px-6 py-3 rounded-full mb-8">
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+                    <p class="text-sm font-semibold text-coffee-900">
+                        Pemesanan Aktif: <span id="active-order-type" class="text-coffee-600 font-bold uppercase tracking-wider"></span>
+                    </p>
+                </div>
+                <button onclick="batalSeluruhPesanan()" class="text-xs font-bold text-red-500 hover:text-red-600 flex items-center gap-1 transition">
+                    <i class="ph ph-trash"></i> Batal / Ubah Tipe
+                </button>
+            </div>
+
+            <!-- Interactive Order Container (hidden by default) -->
+            <div id="menu-interactive-container" class="hidden opacity-0 transition-all duration-500 transform translate-y-4">
+                <!-- Filter Kategori & Pencarian Menu -->
+                <div class="flex flex-col md:flex-row gap-6 justify-between items-center mb-12">
                 <div class="flex flex-wrap gap-2 justify-center">
                     <button class="filter-btn active bg-coffee-500 text-white px-5 py-2.5 rounded-full font-semibold transition" onclick="filterKategori('all', this)">Semua Menu</button>
                     <button class="filter-btn bg-white text-coffee-500 border border-coffee-500/20 px-5 py-2.5 rounded-full font-semibold transition hover:bg-coffee-50" onclick="filterKategori('coffee', this)">Coffee</button>
@@ -617,6 +678,7 @@
                 </div>
 
             </div>
+            </div> <!-- Close #menu-interactive-container -->
         </div>
     </section>
 
@@ -740,7 +802,7 @@
                         </div>
                         <div>
                             <h4 class="font-bold text-coffee-900 mb-1">Jam Operasional</h4>
-                            <p class="text-gray-600">Senin - Minggu: 08.00 - 22.00 WIB</p>
+                            <p class="text-gray-600">Senin - Minggu: 09.00 - 00.00 WIB</p>
                         </div>
                     </div>
                 </div>
@@ -761,6 +823,23 @@
                     </form>
                 </div>
 
+            </div>
+
+            <div class="mt-12 rounded-3xl overflow-hidden shadow-lg border border-coffee-500/10">
+                <div class="bg-coffee-900 text-white px-5 py-3 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-semibold">Lokasi DN Brew Corner</h3>
+                        <p class="text-sm text-coffee-100">Jl. Cicak Rowo Tebat Jaya No 32, Sumatera Selatan</p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Jl.%20Cicak%20Rowo%20Tebat%20Jaya%20No%2032,%20Sumatera%20Selatan" target="_blank" class="text-sm font-medium text-coffee-100 hover:text-white transition">Buka di Google Maps</a>
+                </div>
+                <iframe
+                    src="https://www.google.com/maps?q=Jl.%20Cicak%20Rowo%20Tebat%20Jaya%20No%2032,%20Sumatera%20Selatan&z=15&output=embed"
+                    class="w-full h-80"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Lokasi DN Brew Corner">
+                </iframe>
             </div>
         </div>
     </section>
@@ -786,6 +865,277 @@
     <a href="https://wa.me/6282181491696?text=Halo%20kak,%20saya%20ingin%20bertanya%20tentang%20DN%20Brew%20Corner." class="floating-wa fixed bottom-8 right-8 w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transform transition duration-300 z-50 hover:bg-green-600" target="_blank" title="Hubungi Kami">
         <i class="ph-fill ph-whatsapp-logo"></i>
     </a>
+
+    <!-- Floating Cart Button -->
+    <button id="floating-cart" onclick="toggleCartDrawer()" class="hidden fixed bottom-28 right-8 w-16 h-16 bg-coffee-500 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transform transition duration-300 z-50 hover:bg-coffee-600 border-2 border-white/20 select-none">
+        <i class="ph-fill ph-shopping-cart"></i>
+        <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border border-white animate-bounce">0</span>
+    </button>
+
+    <!-- Cart Drawer (Glassmorphism Sidebar) -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full sm:w-96 h-screen bg-white/95 backdrop-blur-md shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-coffee-500/10 overflow-hidden">
+        <!-- Header -->
+        <div class="p-6 border-b border-coffee-500/10 flex justify-between items-center bg-coffee-900 text-white">
+            <h3 class="text-xl font-bold font-serif flex items-center gap-2">
+                <i class="ph ph-shopping-cart text-coffee-100"></i> Keranjang Anda
+            </h3>
+            <button onclick="toggleCartDrawer()" class="text-white hover:text-coffee-100 text-2xl transition">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items List -->
+        <div id="cart-items-list" class="flex-grow p-6 overflow-y-auto space-y-4">
+            <!-- Items injected dynamically -->
+        </div>
+        
+        <!-- Summary & Checkout Footer -->
+        <div class="p-6 border-t border-coffee-500/10 bg-coffee-50 overflow-y-auto max-h-[48vh]">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-500 text-sm">Tipe Pesanan:</span>
+                <span id="cart-order-type-val" class="font-bold text-coffee-600 uppercase text-xs bg-coffee-100 px-3 py-1 rounded-full">Makan Di Sini</span>
+            </div>
+            <div class="flex justify-between items-center mb-6">
+                <span class="font-semibold text-gray-700 text-lg">Total Pembayaran:</span>
+                <span id="cart-total-price" class="text-xl font-bold text-coffee-600">Rp 0</span>
+            </div>
+            
+            <div id="checkout-standard-actions" class="space-y-3">
+                <button onclick="checkoutOption('bayar_sini')" class="w-full py-3.5 bg-coffee-500 hover:bg-coffee-600 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition shadow-md">
+                    <i class="ph ph-qr-code text-xl"></i> Bayar Di Sini (QR)
+                </button>
+                <button onclick="checkoutOption('bayar_kasir')" class="w-full py-3.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl flex items-center justify-center gap-2 transition">
+                    <i class="ph ph-hand-coins text-xl"></i> Bayar Di Kasir
+                </button>
+            </div>
+
+            <div id="checkout-online-actions" class="hidden space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-[0.25em] text-coffee-600">Pilih Metode Pembayaran</div>
+                <div class="space-y-3">
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.2em]">Transfer Bank</div>
+                        <div class="grid gap-2">
+                            <button onclick="checkoutOption('bank_bca')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">BCA</button>
+                            <button onclick="checkoutOption('bank_bri')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">BRI</button>
+                            <button onclick="checkoutOption('bank_bni')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">BNI</button>
+                            <button onclick="checkoutOption('bank_mandiri')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">Mandiri</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.2em]">E-Wallet</div>
+                        <div class="grid gap-2">
+                            <button onclick="checkoutOption('wallet_dana')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">Dana</button>
+                            <button onclick="checkoutOption('wallet_ovo')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">OVO</button>
+                            <button onclick="checkoutOption('wallet_gopay')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">GoPay</button>
+                            <button onclick="checkoutOption('wallet_shopeepay')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">ShopeePay</button>
+                            <button onclick="checkoutOption('wallet_linkaja')" class="w-full py-2.5 bg-white border border-coffee-500/20 hover:bg-coffee-50 text-coffee-500 font-semibold rounded-xl text-sm transition">LinkAja</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-semibold text-gray-600 uppercase tracking-[0.2em]">Lainnya</div>
+                        <div class="grid gap-2">
+                            <button onclick="checkoutOption('cod')" class="w-full py-2.5 bg-coffee-500 hover:bg-coffee-600 text-white font-semibold rounded-xl text-sm transition shadow-sm">Cash on Delivery (COD)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Drawer Overlay -->
+    <div id="cart-overlay" onclick="toggleCartDrawer()" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0"></div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Overlay -->
+        <div onclick="tutupProductModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <!-- Modal Content -->
+        <div id="product-modal-content" class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-md w-full relative z-10 border border-coffee-500/10 transform scale-95 opacity-0 transition-all duration-300">
+            <div class="h-56 relative overflow-hidden">
+                <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="tutupProductModal()" class="absolute top-4 right-4 bg-black/40 text-white hover:bg-black/60 w-8 h-8 rounded-full flex items-center justify-center transition">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <h3 id="modal-product-name" class="text-2xl font-serif font-bold text-coffee-900 mb-2">Nama Produk</h3>
+                <p id="modal-product-desc" class="text-sm text-gray-500 mb-4">Deskripsi produk...</p>
+                <div class="flex justify-between items-center mb-6">
+                    <span id="modal-product-price" class="text-xl font-bold text-coffee-500">Rp 0</span>
+                    <div class="flex items-center gap-3 bg-coffee-50 px-3 py-1.5 rounded-full border border-coffee-500/10">
+                        <button onclick="ubahJumlahModal(-1)" class="w-8 h-8 bg-white text-coffee-500 rounded-full flex items-center justify-center font-bold hover:bg-coffee-100 transition"><i class="ph ph-minus"></i></button>
+                        <span id="modal-product-qty" class="font-bold text-coffee-900 w-6 text-center select-none">1</span>
+                        <button onclick="ubahJumlahModal(1)" class="w-8 h-8 bg-white text-coffee-500 rounded-full flex items-center justify-center font-bold hover:bg-coffee-100 transition"><i class="ph ph-plus"></i></button>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="tutupProductModal()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition text-center select-none">
+                        Batal Pesanan
+                    </button>
+                    <button onclick="tambahPesananAction()" class="flex-1 py-3 bg-coffee-500 hover:bg-coffee-600 text-white font-semibold rounded-xl transition shadow-md text-center select-none">
+                        Tambah Pesanan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Payment Modal -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Overlay -->
+        <div onclick="tutupQrModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <!-- Modal Content -->
+        <div id="qr-modal-content" class="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto relative z-10 border border-coffee-500/10 text-center transform scale-95 opacity-0 transition-all duration-300">
+            <h3 id="qr-modal-title" class="text-xl font-bold font-serif text-coffee-900 mb-2">Pembayaran QRIS</h3>
+            <p id="qr-modal-desc" class="text-xs text-gray-500 mb-4 leading-relaxed">Silakan pindai QR code berikut untuk melakukan pembayaran digital. Bagian ini dibuat agar pesanan online lebih rapi dan mudah dipantau.</p>
+            
+            <!-- Beautiful QR Mockup -->
+            <div class="bg-coffee-50 p-4 rounded-2xl inline-block border border-coffee-500/10 mb-4 relative">
+                <div class="w-56 h-56 bg-white p-2 rounded-xl flex items-center justify-center mx-auto shadow-sm">
+                    <svg viewBox="0 0 100 100" class="w-full h-full text-coffee-900 fill-current">
+                        <rect x="0" y="0" width="25" height="25"/>
+                        <rect x="5" y="5" width="15" height="15" fill="white"/>
+                        <rect x="8" y="8" width="9" height="9"/>
+                        
+                        <rect x="75" y="0" width="25" height="25"/>
+                        <rect x="80" y="5" width="15" height="15" fill="white"/>
+                        <rect x="83" y="8" width="9" height="9"/>
+                        
+                        <rect x="0" y="75" width="25" height="25"/>
+                        <rect x="5" y="80" width="15" height="15" fill="white"/>
+                        <rect x="8" y="83" width="9" height="9"/>
+                        
+                        <rect x="30" y="5" width="5" height="10"/>
+                        <rect x="40" y="0" width="10" height="5"/>
+                        <rect x="55" y="5" width="5" height="15"/>
+                        <rect x="65" y="10" width="5" height="5"/>
+                        
+                        <rect x="30" y="20" width="15" height="5"/>
+                        <rect x="50" y="25" width="5" height="10"/>
+                        <rect x="60" y="20" width="15" height="5"/>
+                        <rect x="70" y="25" width="10" height="10"/>
+                        
+                        <rect x="0" y="35" width="10" height="15"/>
+                        <rect x="15" y="30" width="10" height="10"/>
+                        <rect x="35" y="35" width="5" height="20"/>
+                        <rect x="45" y="45" width="15" height="10"/>
+                        <rect x="65" y="40" width="5" height="15"/>
+                        <rect x="80" y="35" width="10" height="20"/>
+                        
+                        <rect x="10" y="55" width="15" height="5"/>
+                        <rect x="30" y="60" width="15" height="5"/>
+                        <rect x="55" y="60" width="5" height="10"/>
+                        <rect x="70" y="55" width="5" height="15"/>
+                        <rect x="85" y="60" width="10" height="5"/>
+                        
+                        <rect x="35" y="75" width="10" height="10"/>
+                        <rect x="50" y="85" width="15" height="5"/>
+                        <rect x="75" y="75" width="5" height="10"/>
+                        <rect x="85" y="80" width="10" height="15"/>
+                        <rect x="40" y="90" width="5" height="10"/>
+                        <rect x="60" y="80" width="10" height="5"/>
+                        <rect x="70" y="90" width="10" height="5"/>
+                    </svg>
+                </div>
+                <div class="mt-2 text-xs font-bold text-coffee-600 uppercase tracking-wider flex items-center justify-center gap-1">
+                    <i class="ph ph-qr-code"></i> QRIS GPN
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <span class="text-sm text-gray-500 block">Total Nominal:</span>
+                <span id="qr-total-amount" class="text-2xl font-bold text-coffee-600">Rp 0</span>
+            </div>
+
+            <div class="bg-coffee-50 border border-coffee-500/10 rounded-xl p-3 mb-4 text-left">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-600">Struk Sementara</span>
+                    <span class="text-[10px] text-gray-500">Simpan sebagai bukti</span>
+                </div>
+                <ul id="qr-receipt-items" class="text-sm text-gray-700 space-y-1"></ul>
+                <p id="qr-receipt-note" class="text-xs text-gray-500 mt-3 leading-relaxed"></p>
+            </div>
+            
+            <div class="bg-amber-50 border border-amber-500/10 rounded-xl p-3 mb-6 flex items-start gap-2 text-left">
+                <i class="ph ph-warning-circle text-amber-600 text-lg mt-0.5 flex-shrink-0"></i>
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    Pesanan Anda sedang diproses. Silakan scan dan lakukan pembayaran, kemudian klik tombol di bawah untuk simulasi penyelesaian pembayaran.
+                </p>
+            </div>
+            
+            <div class="flex gap-4">
+                <button onclick="tutupQrModal()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition text-sm">
+                    Tutup
+                </button>
+                <button onclick="simulasiBayarSukses()" class="flex-1 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition text-sm shadow-md flex items-center justify-center gap-1 select-none">
+                    <i class="ph ph-check-circle"></i> Selesai Bayar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cashier Confirmation Modal -->
+    <div id="cashier-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Overlay -->
+        <div onclick="tutupCashierModal()" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <!-- Modal Content -->
+        <div id="cashier-modal-content" class="bg-white rounded-3xl p-6 shadow-2xl max-w-sm w-full relative z-10 border border-coffee-500/10 text-center transform scale-95 opacity-0 transition-all duration-300">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph-fill ph-check-circle text-3xl"></i>
+            </div>
+            <h3 id="cashier-modal-title" class="text-xl font-bold font-serif text-coffee-900 mb-2">Pesanan Terkirim!</h3>
+            <p id="cashier-modal-desc" class="text-sm text-gray-500 mb-6">Silakan lakukan pembayaran di kasir dengan menyebutkan nomor pesanan berikut.</p>
+            
+            <div class="bg-coffee-50 border border-coffee-500/10 rounded-2xl py-4 px-6 mb-6">
+                <span class="text-xs text-gray-400 block uppercase tracking-wider mb-1">Nomor Pesanan</span>
+                <span id="cashier-order-code" class="text-3xl font-bold text-coffee-600 font-serif tracking-widest">#DN-4829</span>
+            </div>
+            
+            <div class="text-left text-xs text-gray-500 space-y-2 mb-6">
+                <div class="flex justify-between">
+                    <span>Tipe Pemesanan:</span>
+                    <span id="cashier-order-type" class="font-bold text-coffee-900">Makan Di Sini</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Total Nominal:</span>
+                    <span id="cashier-total-amount" class="font-bold text-coffee-900">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="bg-coffee-50 border border-coffee-500/10 rounded-2xl p-4 mb-6 text-left">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-600">Struk Pesanan</span>
+                    <span class="text-[10px] text-gray-500">Simpan bukti</span>
+                </div>
+                <ul id="cashier-receipt-items" class="text-sm text-gray-700 space-y-1"></ul>
+                <p id="cashier-receipt-note" class="text-xs text-gray-500 mt-3 leading-relaxed"></p>
+            </div>
+            
+            <button onclick="selesaikanOrderKasir()" class="w-full py-3 bg-coffee-500 hover:bg-coffee-600 text-white font-semibold rounded-xl transition shadow-md select-none">
+                Selesai & Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Order Success Animation Modal -->
+    <div id="success-animation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
+        <!-- Modal Content -->
+        <div id="success-modal-content" class="bg-white rounded-3xl p-8 shadow-2xl max-w-sm w-full relative z-10 border border-coffee-500/10 text-center transform scale-95 opacity-0 transition-all duration-300">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="ph-fill ph-check text-5xl animate-bounce"></i>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-coffee-900 mb-2">Pembayaran Berhasil!</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">Terima kasih atas pesanan Anda. Struk pesanan Anda telah tersimpan sebagai bukti dan kopi segar Anda sedang disiapkan oleh barista kami. Selamat menikmati!</p>
+            <button onclick="tutupSuccessModal()" class="w-full py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition shadow-md select-none">
+                Sama-sama!
+            </button>
+        </div>
+    </div>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
@@ -866,6 +1216,585 @@
                     card.style.display = 'none';
                 }
             });
+        }
+
+        // ==========================================
+        // STATE MANAGEMENT & DIGITAL SELF-ORDER FLOW
+        // ==========================================
+        
+        let orderState = {
+            orderType: null, // 'makan_sini' | 'bawa_pulang' | 'pesan_online'
+            cart: [],
+            activeProduct: null
+        };
+
+        // Initialize Dynamic Buttons when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initMenuButtons();
+            updateCheckoutActionVisibility();
+        });
+
+        function initMenuButtons() {
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                const titleElement = card.querySelector('h3');
+                if (!titleElement) return;
+                const title = titleElement.textContent.trim();
+                
+                const priceElement = card.querySelector('.text-lg.font-bold, .text-coffee-500.font-bold, .text-coffee-600.font-bold');
+                if (!priceElement) return;
+                const priceText = priceElement.textContent.trim();
+                const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+                
+                const imgElement = card.querySelector('img');
+                const image = imgElement ? imgElement.getAttribute('src') : '';
+                
+                const descElement = card.querySelector('p.text-sm');
+                const description = descElement ? descElement.textContent.trim() : '';
+                
+                // Replace WhatsApp Anchor with Order Button
+                const oldBtn = card.querySelector('a[href*="wa.me"]');
+                if (oldBtn) {
+                    const newBtn = document.createElement('button');
+                    newBtn.className = "w-full py-2.5 bg-coffee-500 hover:bg-coffee-600 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition shadow-sm select-none";
+                    newBtn.innerHTML = `<i class="ph ph-plus-circle text-lg"></i> Mulai Pesanan`;
+                    newBtn.onclick = (e) => {
+                        e.preventDefault();
+                        pilihProduk(title, price, image, description);
+                    };
+                    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+                }
+            });
+        }
+
+        // Show Dine In / Take Away choices
+        function pilihTipePemesanan() {
+            const startScreen = document.getElementById('order-start-screen');
+            const typeScreen = document.getElementById('order-type-screen');
+            
+            // Slide out start screen
+            startScreen.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                startScreen.classList.add('hidden');
+                typeScreen.classList.remove('hidden');
+                // Trigger reflow for transition
+                typeScreen.offsetHeight;
+                typeScreen.classList.remove('opacity-0', 'translate-y-4');
+            }, 300);
+        }
+
+        function getOrderTypeLabel(type) {
+            if (type === 'makan_sini') return 'Makan Di Sini';
+            if (type === 'bawa_pulang') return 'Bawa Pulang';
+            if (type === 'pesan_online') return 'Pesan Online';
+            return 'Belum Dipilih';
+        }
+
+        // Set order type and reveal products
+        function setOrderType(type) {
+            orderState.orderType = type;
+            const typeScreen = document.getElementById('order-type-screen');
+            const interactiveContainer = document.getElementById('menu-interactive-container');
+            const activeOrderBanner = document.getElementById('active-order-banner');
+            const activeOrderText = document.getElementById('active-order-type');
+            const cartOrderTypeVal = document.getElementById('cart-order-type-val');
+            
+            const displayType = getOrderTypeLabel(type);
+            activeOrderText.textContent = displayType;
+            cartOrderTypeVal.textContent = displayType;
+            
+            typeScreen.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                typeScreen.classList.add('hidden');
+                
+                // Show order banner
+                activeOrderBanner.classList.remove('hidden');
+                
+                // Reveal product grid container
+                interactiveContainer.classList.remove('hidden');
+                interactiveContainer.offsetHeight; // force reflow
+                interactiveContainer.classList.remove('opacity-0', 'translate-y-4');
+                
+                // Smooth scroll to interactive container
+                interactiveContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+            
+            updateFloatingCartVisibility();
+            updateCheckoutActionVisibility();
+        }
+
+        function updateCheckoutActionVisibility() {
+            const standard = document.getElementById('checkout-standard-actions');
+            const online = document.getElementById('checkout-online-actions');
+            if (!standard || !online) return;
+
+            if (orderState.orderType === 'pesan_online') {
+                standard.classList.add('hidden');
+                online.classList.remove('hidden');
+            } else {
+                standard.classList.remove('hidden');
+                online.classList.add('hidden');
+            }
+        }
+
+        // Cancel order flow and return to beginning
+        function batalSeluruhPesanan() {
+            if (confirm("Apakah Anda yakin ingin membatalkan/mengubah tipe pesanan? Keranjang belanja Anda akan dikosongkan.")) {
+                orderState.orderType = null;
+                orderState.cart = [];
+                
+                const startScreen = document.getElementById('order-start-screen');
+                const typeScreen = document.getElementById('order-type-screen');
+                const interactiveContainer = document.getElementById('menu-interactive-container');
+                const activeOrderBanner = document.getElementById('active-order-banner');
+                
+                interactiveContainer.classList.add('opacity-0', 'translate-y-4');
+                activeOrderBanner.classList.add('hidden');
+                
+                setTimeout(() => {
+                    interactiveContainer.classList.add('hidden');
+                    startScreen.classList.remove('hidden');
+                    startScreen.offsetHeight;
+                    startScreen.classList.remove('scale-95', 'opacity-0');
+                    
+                    typeScreen.classList.add('hidden');
+                    typeScreen.classList.add('opacity-0', 'translate-y-4');
+                }, 300);
+                
+                updateCartBadge();
+                updateFloatingCartVisibility();
+                updateCheckoutActionVisibility();
+            }
+        }
+
+        // Choose product card action
+        function pilihProduk(title, price, image, description) {
+            if (!orderState.orderType) {
+                // If they haven't started ordering yet, scroll them to the ordering screen
+                alert("Silakan klik tombol 'Mulai Pesanan' di atas terlebih dahulu untuk memilih tipe pesanan!");
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+            
+            // Save active product
+            orderState.activeProduct = { name: title, price: price, image: image, description: description, qty: 1 };
+            
+            // Set modal values
+            document.getElementById('modal-product-img').src = image;
+            document.getElementById('modal-product-name').textContent = title;
+            document.getElementById('modal-product-desc').textContent = description || 'Sajian spesial premium khas DN Brew Corner.';
+            document.getElementById('modal-product-price').textContent = formatRupiah(price);
+            document.getElementById('modal-product-qty').textContent = '1';
+            
+            // Open modal with animations
+            const modal = document.getElementById('product-modal');
+            const modalContent = document.getElementById('product-modal-content');
+            
+            modal.classList.remove('hidden');
+            // Trigger reflow
+            modal.offsetHeight;
+            modalContent.classList.remove('scale-95', 'opacity-0');
+        }
+
+        function tutupProductModal() {
+            const modal = document.getElementById('product-modal');
+            const modalContent = document.getElementById('product-modal-content');
+            
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                orderState.activeProduct = null;
+            }, 300);
+        }
+
+        function ubahJumlahModal(delta) {
+            if (!orderState.activeProduct) return;
+            let qty = orderState.activeProduct.qty + delta;
+            if (qty < 1) qty = 1;
+            orderState.activeProduct.qty = qty;
+            
+            document.getElementById('modal-product-qty').textContent = qty;
+            const totalPrice = orderState.activeProduct.price * qty;
+            document.getElementById('modal-product-price').textContent = formatRupiah(totalPrice);
+        }
+
+        // Add active product to cart
+        function tambahPesananAction() {
+            if (!orderState.activeProduct) return;
+            
+            const itemIndex = orderState.cart.findIndex(item => item.name === orderState.activeProduct.name);
+            if (itemIndex > -1) {
+                // Product already exists in cart, increment quantity
+                orderState.cart[itemIndex].qty += orderState.activeProduct.qty;
+            } else {
+                // Add new product to cart
+                orderState.cart.push({
+                    name: orderState.activeProduct.name,
+                    price: orderState.activeProduct.price,
+                    image: orderState.activeProduct.image,
+                    qty: orderState.activeProduct.qty
+                });
+            }
+            
+            tutupProductModal();
+            updateCartBadge();
+            updateFloatingCartVisibility();
+            renderCart();
+            
+            // Visual bounce feedback on cart button
+            const cartBadge = document.getElementById('cart-badge');
+            cartBadge.classList.remove('animate-bounce');
+            void cartBadge.offsetWidth; // Trigger reflow
+            cartBadge.classList.add('animate-bounce');
+        }
+
+        // Cart Drawer actions
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                // Open drawer
+                overlay.classList.remove('hidden');
+                overlay.offsetHeight;
+                overlay.classList.remove('opacity-0');
+                
+                drawer.classList.remove('translate-x-full');
+            } else {
+                // Close drawer
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function updateCartBadge() {
+            const totalQty = orderState.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+        }
+
+        function updateFloatingCartVisibility() {
+            const btn = document.getElementById('floating-cart');
+            if (orderState.orderType && orderState.cart.length > 0) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+                // Ensure cart drawer is closed if hidden
+                const drawer = document.getElementById('cart-drawer');
+                if (drawer && !drawer.classList.contains('translate-x-full')) {
+                    toggleCartDrawer();
+                }
+            }
+        }
+
+        // Render Cart items in drawer
+        function renderCart() {
+            const container = document.getElementById('cart-items-list');
+            container.innerHTML = '';
+            
+            if (orderState.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="ph ph-shopping-cart text-5xl mb-3"></i>
+                        <p class="text-sm">Keranjang Anda masih kosong</p>
+                    </div>
+                `;
+                document.getElementById('cart-total-price').textContent = "Rp 0";
+                return;
+            }
+            
+            let total = 0;
+            
+            orderState.cart.forEach((item, index) => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = "flex items-center gap-3 bg-white p-3 rounded-2xl border border-coffee-500/10 shadow-sm";
+                itemEl.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover">
+                    <div class="flex-grow">
+                        <h4 class="font-semibold text-coffee-900 text-sm">${item.name}</h4>
+                        <p class="text-xs text-coffee-500 font-bold">${formatRupiah(item.price)}</p>
+                        
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="ubahJumlahCart(${index}, -1)" class="w-6 h-6 bg-coffee-50 text-coffee-500 rounded-full flex items-center justify-center font-bold text-xs border border-coffee-500/10 hover:bg-coffee-100 transition"><i class="ph ph-minus"></i></button>
+                            <span class="text-xs font-bold text-gray-700 w-4 text-center select-none">${item.qty}</span>
+                            <button onclick="ubahJumlahCart(${index}, 1)" class="w-6 h-6 bg-coffee-50 text-coffee-500 rounded-full flex items-center justify-center font-bold text-xs border border-coffee-500/10 hover:bg-coffee-100 transition"><i class="ph ph-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-sm font-bold text-coffee-950 block">${formatRupiah(itemTotal)}</span>
+                        <button onclick="hapusItemCart(${index})" class="text-red-500 hover:text-red-600 text-lg transition mt-2"><i class="ph ph-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+            
+            document.getElementById('cart-total-price').textContent = formatRupiah(total);
+        }
+
+        function ubahJumlahCart(index, delta) {
+            orderState.cart[index].qty += delta;
+            if (orderState.cart[index].qty < 1) {
+                hapusItemCart(index);
+            } else {
+                updateCartBadge();
+                renderCart();
+            }
+        }
+
+        function hapusItemCart(index) {
+            orderState.cart.splice(index, 1);
+            updateCartBadge();
+            updateFloatingCartVisibility();
+            renderCart();
+        }
+
+        // Checkout & Payment Modals
+        function renderReceiptContent() {
+            const total = orderState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const itemsHtml = orderState.cart.length
+                ? orderState.cart.map(item => `
+                    <li class="flex justify-between gap-3">
+                        <span>${item.name} x${item.qty}</span>
+                        <span>${formatRupiah(item.price * item.qty)}</span>
+                    </li>
+                `).join('')
+                : '<li class="text-gray-500">Belum ada item</li>';
+
+            const qrItems = document.getElementById('qr-receipt-items');
+            const qrNote = document.getElementById('qr-receipt-note');
+            if (qrItems && qrNote) {
+                qrItems.innerHTML = itemsHtml;
+                if (orderState.orderType === 'pesan_online') {
+                    qrNote.textContent = 'Untuk pesanan online, Anda bisa membayar lewat QRIS sekarang, lalu pesanan akan diproses setelah pembayaran diterima.';
+                } else if (orderState.orderType === 'bawa_pulang') {
+                    qrNote.textContent = 'Untuk pesanan bawa pulang, Anda bisa membayar lewat QRIS sekarang, lalu menyelesaikan pembayaran saat pesanan sampai.';
+                } else {
+                    qrNote.textContent = 'Pesanan langsung di toko. Simpan struk ini sebagai bukti saat datang ke kasir.';
+                }
+            }
+
+            const cashierItems = document.getElementById('cashier-receipt-items');
+            const cashierNote = document.getElementById('cashier-receipt-note');
+            if (cashierItems && cashierNote) {
+                cashierItems.innerHTML = itemsHtml;
+                if (orderState.orderType === 'pesan_online') {
+                    cashierNote.textContent = 'Pesanan online Anda akan diproses setelah pembayaran kami terima. Simpan struk ini sebagai bukti.';
+                } else if (orderState.orderType === 'bawa_pulang') {
+                    cashierNote.textContent = 'Pesanan Anda akan diproses dan pembayaran bisa diselesaikan saat barang sampai.';
+                } else {
+                    cashierNote.textContent = 'Simpan struk ini sebagai bukti saat Anda datang langsung ke tempat.';
+                }
+            }
+
+            document.getElementById('qr-total-amount').textContent = formatRupiah(total);
+            document.getElementById('cashier-total-amount').textContent = formatRupiah(total);
+        }
+
+        function checkoutOption(method) {
+            const total = orderState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            // Close Cart Drawer first
+            toggleCartDrawer();
+            renderReceiptContent();
+            
+            if (orderState.orderType === 'pesan_online') {
+                if (method === 'cod') {
+                    showCodModal();
+                } else {
+                    showOnlinePaymentModal(method);
+                }
+                return;
+            }
+            
+            if (method === 'bayar_sini') {
+                // Show QR Modal
+                document.getElementById('qr-total-amount').textContent = formatRupiah(total);
+                
+                const qrModal = document.getElementById('qr-modal');
+                const qrContent = document.getElementById('qr-modal-content');
+                qrModal.classList.remove('hidden');
+                qrModal.offsetHeight;
+                qrContent.classList.remove('scale-95', 'opacity-0');
+            } else if (method === 'bayar_kasir') {
+                // Generate a receipt code
+                const codeNum = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('cashier-order-code').textContent = `#DN-${codeNum}`;
+                document.getElementById('cashier-order-type').textContent = getOrderTypeLabel(orderState.orderType);
+                document.getElementById('cashier-total-amount').textContent = formatRupiah(total);
+                
+                const cashierModal = document.getElementById('cashier-modal');
+                const cashierContent = document.getElementById('cashier-modal-content');
+                cashierModal.classList.remove('hidden');
+                cashierModal.offsetHeight;
+                cashierContent.classList.remove('scale-95', 'opacity-0');
+            }
+        }
+
+        function tutupQrModal() {
+            const qrModal = document.getElementById('qr-modal');
+            const qrContent = document.getElementById('qr-modal-content');
+            
+            qrContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                qrModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function tutupCashierModal() {
+            const cashierModal = document.getElementById('cashier-modal');
+            const cashierContent = document.getElementById('cashier-modal-content');
+            
+            cashierContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                cashierModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function simulasiBayarSukses() {
+            tutupQrModal();
+            
+            // Show Success Animation Modal
+            const successModal = document.getElementById('success-animation-modal');
+            const successContent = document.getElementById('success-modal-content');
+            
+            setTimeout(() => {
+                successModal.classList.remove('hidden');
+                successModal.offsetHeight;
+                successContent.classList.remove('scale-95', 'opacity-0');
+            }, 300);
+        }
+
+        function selesaikanOrderKasir() {
+            tutupCashierModal();
+            resetOrderState();
+        }
+
+        function tutupSuccessModal() {
+            const successModal = document.getElementById('success-animation-modal');
+            const successContent = document.getElementById('success-modal-content');
+            
+            successContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+                resetOrderState();
+            }, 300);
+        }
+
+        function resetOrderState() {
+            // Empty state
+            orderState.cart = [];
+            orderState.orderType = null;
+            orderState.activeProduct = null;
+            
+            // Reset screens
+            const startScreen = document.getElementById('order-start-screen');
+            const typeScreen = document.getElementById('order-type-screen');
+            const interactiveContainer = document.getElementById('menu-interactive-container');
+            const activeOrderBanner = document.getElementById('active-order-banner');
+            
+            interactiveContainer.classList.add('opacity-0', 'translate-y-4');
+            activeOrderBanner.classList.add('hidden');
+            
+            setTimeout(() => {
+                interactiveContainer.classList.add('hidden');
+                startScreen.classList.remove('hidden');
+                startScreen.offsetHeight;
+                startScreen.classList.remove('scale-95', 'opacity-0');
+                
+                typeScreen.classList.add('hidden');
+                typeScreen.classList.add('opacity-0', 'translate-y-4');
+            }, 300);
+            
+            updateCartBadge();
+            updateFloatingCartVisibility();
+            updateCheckoutActionVisibility();
+        }
+
+        function getPaymentMethodLabel(method) {
+            const labels = {
+                bank_bca: 'Transfer Bank BCA',
+                bank_bri: 'Transfer Bank BRI',
+                bank_bni: 'Transfer Bank BNI',
+                bank_mandiri: 'Transfer Bank Mandiri',
+                wallet_dana: 'E-Wallet Dana',
+                wallet_ovo: 'E-Wallet OVO',
+                wallet_gopay: 'E-Wallet GoPay',
+                wallet_shopeepay: 'E-Wallet ShopeePay',
+                wallet_linkaja: 'E-Wallet LinkAja',
+                qris: 'Pembayaran QRIS',
+                cod: 'Cash on Delivery'
+            };
+            return labels[method] || 'Pembayaran Online';
+        }
+
+        function getPaymentMethodDescription(method) {
+            const desc = {
+                bank_bca: 'Silakan transfer melalui bank pilihan Anda untuk melanjutkan pesanan online Anda.',
+                bank_bri: 'Silakan transfer melalui bank pilihan Anda untuk melanjutkan pesanan online Anda.',
+                bank_bni: 'Silakan transfer melalui bank pilihan Anda untuk melanjutkan pesanan online Anda.',
+                bank_mandiri: 'Silakan transfer melalui bank pilihan Anda untuk melanjutkan pesanan online Anda.',
+                wallet_dana: 'Silakan bayar melalui aplikasi e-wallet pilihan Anda, seperti Dana, OVO, GoPay, ShopeePay, LinkAja, dan lainnya.',
+                wallet_ovo: 'Silakan bayar melalui aplikasi e-wallet pilihan Anda, seperti Dana, OVO, GoPay, ShopeePay, LinkAja, dan lainnya.',
+                wallet_gopay: 'Silakan bayar melalui aplikasi e-wallet pilihan Anda, seperti Dana, OVO, GoPay, ShopeePay, LinkAja, dan lainnya.',
+                wallet_shopeepay: 'Silakan bayar melalui aplikasi e-wallet pilihan Anda, seperti Dana, OVO, GoPay, ShopeePay, LinkAja, dan lainnya.',
+                wallet_linkaja: 'Silakan bayar melalui aplikasi e-wallet pilihan Anda, seperti Dana, OVO, GoPay, ShopeePay, LinkAja, dan lainnya.',
+                qris: 'Silakan pindai QRIS berikut untuk menyelesaikan pembayaran pesanan online Anda.',
+                cod: 'Pembayaran dilakukan saat pesanan sampai di alamat Anda. Tetap simpan struk sebagai bukti.'
+            };
+            return desc[method] || 'Silakan pilih metode pembayaran yang Anda inginkan.';
+        }
+
+        function showOnlinePaymentModal(method) {
+            const total = orderState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const title = document.getElementById('qr-modal-title');
+            const desc = document.getElementById('qr-modal-desc');
+            const note = document.getElementById('qr-receipt-note');
+            if (title && desc) {
+                title.textContent = getPaymentMethodLabel(method);
+                desc.textContent = getPaymentMethodDescription(method);
+            }
+            if (note) {
+                note.textContent = method === 'cod'
+                    ? 'Pesanan online Anda akan diproses setelah kami menerima konfirmasi pembayaran atau saat pesanan datang.'
+                    : 'Pesanan online Anda akan diproses setelah pembayaran terkonfirmasi. Simpan struk ini sebagai bukti.';
+            }
+            document.getElementById('qr-total-amount').textContent = formatRupiah(total);
+            const qrModal = document.getElementById('qr-modal');
+            const qrContent = document.getElementById('qr-modal-content');
+            qrModal.classList.remove('hidden');
+            qrModal.offsetHeight;
+            qrContent.classList.remove('scale-95', 'opacity-0');
+        }
+
+        function showCodModal() {
+            const total = orderState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const codeNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('cashier-order-code').textContent = `#DN-${codeNum}`;
+            document.getElementById('cashier-order-type').textContent = 'Pesan Online';
+            document.getElementById('cashier-total-amount').textContent = formatRupiah(total);
+            document.getElementById('cashier-modal-title').textContent = 'Pesanan Online Diterima';
+            document.getElementById('cashier-modal-desc').textContent = 'Pembayaran Cash on Delivery akan dilakukan saat pesanan sampai di alamat Anda.';
+            document.getElementById('cashier-receipt-note').textContent = 'Simpan struk ini sebagai bukti pesanan online Anda.';
+
+            const cashierModal = document.getElementById('cashier-modal');
+            const cashierContent = document.getElementById('cashier-modal-content');
+            cashierModal.classList.remove('hidden');
+            cashierModal.offsetHeight;
+            cashierContent.classList.remove('scale-95', 'opacity-0');
+        }
+
+        // Helper formatting Rupiah
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
         }
     </script>
 </body>
